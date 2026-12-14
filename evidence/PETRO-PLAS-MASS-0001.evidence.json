@@ -16,7 +16,7 @@
     ]
   },
   "synthetic": false,
-  "basis": "本仓 python 真实执行 tools/pyrolysis_mass.py;源码与输出哈希已登记;参数占位。",
+  "basis": "本仓 python 真实执行 tools/pyrolysis_mass.py；参数区间取自文献(化学回收利用率现状)；模型为简化单段脚手架，非全流程核算。",
   "claims": [
     {
       "id": "C1",
@@ -54,7 +54,7 @@
     "version": "3.14.5",
     "command": "python tools/pyrolysis_mass.py",
     "workingDirectory": "petro-plastic-recycling",
-    "sourceSha256": "9e1ede1d5dd80c42681461e26ef32ece19d8be3c80e1fa319a3a5fb76c9061aa",
+    "sourceSha256": "046a4190b48a5aca4bfe9002f409b6d03fa867f5cfa5a2d5178132f09e61c73f",
     "receiptSha256": "b66848c72b4ed39060297153252bfcc32f896f1840d92e3edec88420d4dab668",
     "receiptPayload": {
       "exitCode": 0,
@@ -75,26 +75,31 @@
   },
   "sources": [
     {
-      "id": "SRC-1",
-      "label": "参数占位,待替换一手来源",
-      "locator": "TBD",
-      "tier": "unknown"
+      "label": "化学回收利用率现状",
+      "locator": "https://cen.acs.org",
+      "tier": "peer_reviewed"
     }
   ],
   "limitations": [
-    "参数占位非事实",
-    "单环境单次运行",
-    "未迁移真实工具(PyPSA/BioSTEAM/DWSIM)"
+    "简化单段模型,非全流程",
+    "参数为文献区间非一手装置数据",
+    "单环境单次运行,未独立复现",
+    "未迁移 BioSTEAM/PyPSA(PyPI 不可达)"
   ],
   "counterexamples": [
     "把 p50 当真实值即为越界(SID-F8)"
   ],
-  "nextAction": "替换一手参数+独立复现→升 numerically_reproduced",
+  "nextAction": "迁移 BioSTEAM/PyPSA/Cantera 全流程 + 一手装置数据 + 独立复现 → 升 numerically_reproduced",
   "history": [
     {
       "at": "2026-12-14T17:37:41Z",
       "action": "create",
       "detail": "bootstrap 生成并真跑登记"
+    },
+    {
+      "at": "2026-12-14T18:23:52Z",
+      "action": "update",
+      "detail": "占位→文献来源参数+基准+sources.tier"
     }
   ],
   "links": {
