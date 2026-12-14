@@ -13,7 +13,7 @@ def SAMPLE(rng,d):
     return 100.0*oil*(1.0-up)
 
 def VERDICT(o,d):
-    return "占位参数下热解可回收化学品原料 p50=%.0f%%(进料)，质量守恒闭合(油%.0f%%+炭+气)；机械回收率基线约%.0f%% —— 演示脚手架,非事实"%(o["p50"],o["p50"]/0.7,d["mech_rate"]*100)}
+    return "占位参数下热解可回收化学品原料 p50=%.0f%%(进料)，质量守恒闭合(油%.0f%%+炭+气)；机械回收率基线约%.0f%% —— 演示脚手架,非事实"%(o["p50"],o["p50"]/0.7,d["mech_rate"]*100)
 
 def main():
     d=load(); rng=random.Random(d['seed'])

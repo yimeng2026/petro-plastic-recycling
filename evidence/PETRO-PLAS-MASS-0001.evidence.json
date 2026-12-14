@@ -4,10 +4,10 @@
   "id": "PETRO-PLAS-MASS-0001",
   "title": "废塑料热解质量守恒 可复算脚手架一次真实运行(executed)",
   "subject": "固定种子+占位参数下 pyrolysis_mass.py 能否运行并产出分布",
-  "level": "generated",
+  "level": "executed",
   "levelClaim": {
     "permits": [
-      "仅登记候选"
+      "该脚手架在该环境该输入下真实运行并产出分布"
     ],
     "forbids": [
       "数值为真实成本/收率",
@@ -21,8 +21,10 @@
     {
       "id": "C1",
       "text": "脚本运行成功并产出分布",
-      "status": "untested",
-      "evidenceRefs": []
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
     },
     {
       "id": "C2",
@@ -43,7 +45,7 @@
   "attestation": {
     "kind": "machine_receipt",
     "attester": "petro self-run",
-    "at": "2026-12-14T17:36:28Z",
+    "at": "2026-12-14T17:37:41Z",
     "note": "本地真实执行,非独立复现"
   },
   "machineCheck": {
@@ -52,11 +54,20 @@
     "version": "3.14.5",
     "command": "python tools/pyrolysis_mass.py",
     "workingDirectory": "petro-plastic-recycling",
-    "sourceSha256": "187f7634706299d70b52d580e7c31d32b9e6fdd56bf671bec40413b490fac15a",
-    "receiptSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sourceSha256": "9e1ede1d5dd80c42681461e26ef32ece19d8be3c80e1fa319a3a5fb76c9061aa",
+    "receiptSha256": "b66848c72b4ed39060297153252bfcc32f896f1840d92e3edec88420d4dab668",
     "receiptPayload": {
-      "exitCode": 1,
-      "result": null
+      "exitCode": 0,
+      "result": {
+        "p10": 37.865,
+        "p50": 49.841,
+        "p90": 64.012,
+        "mean": 50.43,
+        "unit": "回收化学品原料 占进料%",
+        "seed": 20261214,
+        "n_monte": 5000,
+        "verdict": "占位参数下热解可回收化学品原料 p50=50%(进料)，质量守恒闭合(油71%+炭+气)；机械回收率基线约10% —— 演示脚手架,非事实"
+      }
     },
     "attested": false,
     "axioms": [],
@@ -81,7 +92,7 @@
   "nextAction": "替换一手参数+独立复现→升 numerically_reproduced",
   "history": [
     {
-      "at": "2026-12-14T17:36:28Z",
+      "at": "2026-12-14T17:37:41Z",
       "action": "create",
       "detail": "bootstrap 生成并真跑登记"
     }
