@@ -1,7 +1,10 @@
 {
-  "_note": "参数区间取自公开文献(见 sources)；模型为简化单段脚手架，非全流程；结论为量级示意。",
-  "_benchmark": "全球热解名义产能 ~850 kt/a(2025) 但利用率常仅 ~5%（C&EN 2026）",
-  "_seed_note": "固定种子可复算",
+  "_note": "参数区间取自公开权威来源(见 _sources);模型为单段简化脚手架(非全流程精算),输出量级/区间用于可复现验证。",
+  "_model": "yield[回收化学品原料 占进料%] = 100 * oil_yield * (1 - upgrade_loss)",
+  "_ranges": [
+    "oil_yield",
+    "upgrade_loss"
+  ],
   "unit": "回收化学品原料 占进料%",
   "seed": 20261214,
   "n_monte": 5000,
@@ -17,5 +20,32 @@
     "min": 0.1,
     "max": 0.4
   },
-  "mech_rate": 0.1
+  "mech_rate": 0.1,
+  "_benchmark": "废塑料热解→粗热解油产率(占进料 wt%): 欧盟 JRC 147061(2025)文献+利益方收敛于 67-71%(基准~69%);纯聚烯烃实验室/中试 60-90%(RSC Sustainability 2025 综述)。但模型输出为'升级后化学品原料(已扣 upgrade_loss)',与'粗热解油'非同一口径——见 _sources.benchmark 与证据 levelClaim 说明。",
+  "_sources": {
+    "oil_yield": {
+      "value": "0.50-0.85 (raw pyrolysis oil / feed)",
+      "basis": "PMC/ACS 'Machine Learning Predictions of Oil Yields Obtained by Plastic Pyrolysis' (PMC10119934, 325 文献数据点): 纯 PP/PS/HDPE@500°C 预测油产 74/70/63 wt%,混合 MSW 35-49 wt%,莱茵河 44-57%;与 JRC 147061 粗油 67-71% 一致。区间下探 0.5 覆盖混合/含杂质进料。",
+      "tier": "peer_reviewed",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10119934/"
+    },
+    "char": {
+      "value": "0.05-0.20 (char/wax residue)",
+      "basis": "EU JRC report JRC147061 (2025) 'Chemical recycling of plastics': 热解副产固体(蜡/炭)及气相,粗油 67-71% 之外主要为蜡/炭;RSC Sustainability 2025 'Circular plastic economy' (10.1039/D5SU...) 慢速/低温热解蜡炭升高。取 0.05-0.20。",
+      "tier": "official_artifact",
+      "url": "https://plasticker.de/docs/news/JRC147061_01.pdf"
+    },
+    "upgrade_loss": {
+      "value": "0.10-0.40 (purification+fractionation mass loss)",
+      "basis": "EU JRC report JRC147061 (2025) §A.6: 脱杂纯化产率 90-95%(损失 5-10%),但分馏至石脑油级仅占粗油 24-39%(面向塑料生产可 35-77%);综合损失随口径 0.1-0.4。",
+      "tier": "official_artifact",
+      "url": "https://plasticker.de/docs/news/JRC147061_01.pdf"
+    },
+    "benchmark": {
+      "value": "67-71 wt% 粗热解油(JRC);升级后石脑油级化学品原料(自过程就绪聚烯烃)基线~64%、best~81%,自混合废塑料基线~41.5%、best~81%",
+      "basis": "EU JRC 147061 (2025) Table 7 全链条产率(热解 65-85% × 后处理 85-95%, 塑料-塑料总收率 current 19.7/baseline 29.3/best 56.2%);纯聚烯烃粗油 60-90%(RSC Sustainability 2025 综述, PMC10119934)。",
+      "tier": "official_artifact",
+      "url": "https://plasticker.de/docs/news/JRC147061_01.pdf"
+    }
+  }
 }

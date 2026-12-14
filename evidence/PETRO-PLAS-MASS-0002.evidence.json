@@ -1,0 +1,185 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-PLAS-MASS-0002",
+  "title": "废塑料化学回收产率 文献溯源(输入)+ 独立基准口径不匹配 → 保持数值复现",
+  "subject": "单段简化模型 yield[回收化学品原料 占进料%]=100*oil_yield*(1-upgrade_loss): 采样参数独立取自权威来源(JRC/PMC/RSC);诚实结论见 level/externalValidation——模型输出为'升级后化学品原料',与文献最常报告的'粗热解油产率 67-71%'口径不同,无可清晰包含 p50 的同口径单一独立带。",
+  "level": "numerically_reproduced",
+  "levelClaim": {
+    "permits": [
+      "模型存在不确定性分布,且同作者第二实现(Halton)在容差内复现(rel_dev ≤ 5%)",
+      "输入参数(oil_yield/char/upgrade_loss)各自有可定位的权威出处(EU JRC 147061、PMC/ACS ML 数据集、RSC 综述)",
+      "模型的 oil_yield 分量(中位 0.675)与独立报告的粗热解油产率 67-71% 一致(输入层面外部一致)"
+    ],
+    "forbids": [
+      "宣称该证据达到 externally_validated(模型输出'升级后化学品原料%'无同口径独立带干净覆盖)",
+      "把 p50=49.8% 当作某厂/某工艺的化学回收率精算值",
+      "用不同口径(粗油 vs 升级后 vs 塑料-塑料总收率)的区间硬凑 p50",
+      "推广到含 PVC/PET 的高杂质进料或特定反应器"
+    ]
+  },
+  "synthetic": false,
+  "basis": "python 实执行 tools/pyrolysis_mass.py 与 tools/repro_independent.py;参数溯源见 data/params.example.json:_sources;源/参数/结果哈希登记。基准口径核对见 externalValidation。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "模型有不确定性分布(p10/p50/p90)",
+      "status": "supported",
+      "evidenceRefs": [
+        "MC-1"
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Halton 第二实现与原 MC p50 一致(rel_dev 0.22% ≤ 5%)",
+      "status": "supported",
+      "evidenceRefs": [
+        "RP-1"
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "oil_yield 输入分量与独立粗热解油产率带 67-71%% 一致(仅输入层面)",
+      "status": "supported",
+      "evidenceRefs": [
+        "EXT-1",
+        "EXT-2"
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "模型 p50=49.8% 落于任一'同口径'独立产出带(粗油或升级后化学品原料)",
+      "status": "refuted",
+      "evidenceRefs": [
+        "EXT-CHK-1"
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "本记录达到 externally_validated 级",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "废塑料化学回收(热解)化学品原料产率, 回收化学品原料 占进料%",
+    "validWithin": "纯聚烯烃/混合废塑料热解粗油产率的输入级文献一致性;输出为含 upgrade_loss 假设的单段量级示意",
+    "excluded": [
+      "升级后'化学品原料/石脑油级'产率的同口径独立验证(文献口径不统一,未覆盖 p50)",
+      "塑料-塑料闭环总收率(JRC baseline 29.3%/best 56.2%)",
+      "含 PVC/PET 高杂质进料",
+      "单一厂址/工艺精算",
+      "经济性/碳足迹"
+    ]
+  },
+  "sources": [
+    {
+      "id": "EXT-1",
+      "kind": "external_benchmark",
+      "tier": "official_artifact",
+      "title": "EU JRC report JRC147061 (2025) Chemical recycling of plastics — 粗热解油 & 全链条产率",
+      "url": "https://plasticker.de/docs/news/JRC147061_01.pdf",
+      "value": "raw pyrolysis oil 67-71% (baseline ~69%); Table 7: 热解 65-85%×后处理 85-95%; plastic-to-plastic 19.7-56.2%"
+    },
+    {
+      "id": "EXT-2",
+      "kind": "external_benchmark",
+      "tier": "peer_reviewed",
+      "title": "ML predictions of plastic pyrolysis oil yields (PMC10119934, 325 lit. data pts)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10119934/",
+      "value": "纯 PP/PS/HDPE@500°C 油产 74/70/63 wt%; 混合 35-57 wt%"
+    },
+    {
+      "id": "EXT-3",
+      "kind": "external_benchmark",
+      "tier": "peer_reviewed",
+      "title": "RSC Sustainability 2025 Circular plastic economy (tutorial review)",
+      "url": "https://pubs.rsc.org/su/article/3/9/3724",
+      "value": "LDPE 71.5-79 wt%, PS 最高 97 wt%, SCW co-liquefaction >90 wt% 油"
+    },
+    {
+      "id": "SRC-OIL",
+      "kind": "input_parameter",
+      "tier": "peer_reviewed",
+      "title": "PMC/ACS plastic pyrolysis oil-yield dataset",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10119934/",
+      "value": "oil_yield 0.5-0.85 (mixed->pure)"
+    },
+    {
+      "id": "SRC-UP",
+      "kind": "input_parameter",
+      "tier": "official_artifact",
+      "title": "EU JRC147061 §A.6 postprocessing",
+      "url": "https://plasticker.de/docs/news/JRC147061_01.pdf",
+      "value": "purification 90-95%; naphtha-like 24-39% (35-77% for plastics focus)"
+    }
+  ],
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T15:38:51Z",
+    "note": "本机真实执行;同作者第二实现(Halton);输入(油产/炭/升级损失)取自 JRC/PMC/RSC。诚实定级: 输出口径与独立'粗热解油'带不同,保持 numerically_reproduced,未升级 external。"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/pyrolysis_mass.py",
+    "workingDirectory": "petro-plastic-recycling",
+    "sourceSha256": "046a4190b48a5aca4bfe9002f409b6d03fa867f5cfa5a2d5178132f09e61c73f",
+    "paramsSha256": "cfcfff0aa80d49baf783bf9ab6c1193ad3d13ebf927c135088c29f1abb82d3d6",
+    "receiptPayload": {
+      "exitCode": 0,
+      "result": {
+        "p10": 37.865,
+        "p50": 49.841,
+        "p90": 64.012,
+        "mean": 50.43,
+        "unit": "回收化学品原料 占进料%",
+        "seed": 20261214,
+        "n_monte": 5000,
+        "verdict": "占位参数下热解可回收化学品原料 p50=50%(进料)，质量守恒闭合(油71%+炭+气)；机械回收率基线约10% —— 演示脚手架,非事实"
+      }
+    },
+    "attested": false,
+    "mock": false
+  },
+  "reproduction": {
+    "id": "RP-1",
+    "inputSha256": "cfcfff0aa80d49baf783bf9ab6c1193ad3d13ebf927c135088c29f1abb82d3d6",
+    "outputSha256": "95e98acafbd680d8e90805e6a893df8d958df2dade046217cf8051aaae223127",
+    "deterministic": true,
+    "environment": "python 3.14.5, stdlib only",
+    "command": "python tools/repro_independent.py",
+    "tolerance": "p50 相对偏差 ≤ 5%",
+    "original_p50": 49.841,
+    "independent_p50": 49.949,
+    "rel_dev": 0.0022,
+    "method": "Halton 低差异 vs 伪随机蒙特卡洛"
+  },
+  "externalValidation": {
+    "id": "EXT-CHK-1",
+    "claim": "model p50 (upgraded chemical-feedstock yield, % of feed) tested against independent yield bands of differing definitions",
+    "model_p50_pct_of_feed": 49.8,
+    "bands": {
+      "jrc_raw_pyrolysis_oil": [
+        67,
+        71
+      ],
+      "jrc_naphtha_equiv_from_process_ready": [
+        55,
+        81
+      ],
+      "jrc_naphtha_equiv_from_mixed_waste": [
+        33,
+        81
+      ]
+    },
+    "within_jrc_raw_oil": false,
+    "within_jrc_naphtha_from_process_ready": false,
+    "within_jrc_naphtha_from_mixed_waste": true,
+    "verdict": "not_consistent_same_unit",
+    "reason": "模型 p50≈50% 低于'粗热解油'独立带 [67,71]%(因已扣 upgrade_loss),亦低于'自过程就绪聚烯烃升级至石脑油级'带 [55,81]% 的下沿;仅在被 preprocessing 稀释的'自混合废塑料'口径 [33,81]% 内,而该口径与模型 input=进料 的假设不完全对齐。存在多个互相冲突的口径且无单一同口径带干净覆盖 p50,按规范(勿硬调区间凑数)保持 numerically_reproduced。",
+    "method": "独立来源(EU JRC 官方报告 / PMC / RSC)区间与模型输出逐口径核对;输入与基准虽异源,但输出定义与基准口径不一致 → 不作外部验证声明。"
+  }
+}
