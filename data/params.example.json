@@ -1,0 +1,19 @@
+{
+  "_note": "占位默认,非一手来源;落地须替换IEA/IRENA/企业白皮书并登记sources.tier",
+  "unit": "回收化学品原料 占进料%",
+  "seed": 20261214,
+  "n_monte": 5000,
+  "oil_yield": {
+    "min": 0.5,
+    "max": 0.85
+  },
+  "char": {
+    "min": 0.05,
+    "max": 0.2
+  },
+  "upgrade_loss": {
+    "min": 0.1,
+    "max": 0.4
+  },
+  "mech_rate": 0.1
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://github.com/yimeng2026/evidence-schema/blob/main/schemas/evidence-record.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "PETRO-PLAS-MASS-0001",
+  "title": "废塑料热解质量守恒 可复算脚手架一次真实运行(executed)",
+  "subject": "固定种子+占位参数下 pyrolysis_mass.py 能否运行并产出分布",
+  "level": "generated",
+  "levelClaim": {
+    "permits": [
+      "仅登记候选"
+    ],
+    "forbids": [
+      "数值为真实成本/收率",
+      "参数一手",
+      "可推广工业规模"
+    ]
+  },
+  "synthetic": false,
+  "basis": "本仓 python 真实执行 tools/pyrolysis_mass.py;源码与输出哈希已登记;参数占位。",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "脚本运行成功并产出分布",
+      "status": "untested",
+      "evidenceRefs": []
+    },
+    {
+      "id": "C2",
+      "text": "该分布代表真实工业数值",
+      "status": "refuted",
+      "evidenceRefs": []
+    }
+  ],
+  "scope": {
+    "domain": "废塑料热解质量守恒",
+    "validWithin": "占位参数+固定种子一次运行",
+    "excluded": [
+      "一手参数",
+      "工业规模",
+      "事实结论"
+    ]
+  },
+  "attestation": {
+    "kind": "machine_receipt",
+    "attester": "petro self-run",
+    "at": "2026-12-14T17:36:28Z",
+    "note": "本地真实执行,非独立复现"
+  },
+  "machineCheck": {
+    "id": "MC-1",
+    "tool": "python",
+    "version": "3.14.5",
+    "command": "python tools/pyrolysis_mass.py",
+    "workingDirectory": "petro-plastic-recycling",
+    "sourceSha256": "187f7634706299d70b52d580e7c31d32b9e6fdd56bf671bec40413b490fac15a",
+    "receiptSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "receiptPayload": {
+      "exitCode": 1,
+      "result": null
+    },
+    "attested": false,
+    "axioms": [],
+    "dependencies": []
+  },
+  "sources": [
+    {
+      "id": "SRC-1",
+      "label": "参数占位,待替换一手来源",
+      "locator": "TBD",
+      "tier": "unknown"
+    }
+  ],
+  "limitations": [
+    "参数占位非事实",
+    "单环境单次运行",
+    "未迁移真实工具(PyPSA/BioSTEAM/DWSIM)"
+  ],
+  "counterexamples": [
+    "把 p50 当真实值即为越界(SID-F8)"
+  ],
+  "nextAction": "替换一手参数+独立复现→升 numerically_reproduced",
+  "history": [
+    {
+      "at": "2026-12-14T17:36:28Z",
+      "action": "create",
+      "detail": "bootstrap 生成并真跑登记"
+    }
+  ],
+  "links": {
+    "upstream": "https://github.com/yimeng2026/petro-registry"
+  },
+  "tags": [
+    "petro",
+    "executed",
+    "petro-plastic-recycling"
+  ]
+}

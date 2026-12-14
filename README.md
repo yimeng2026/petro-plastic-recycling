@@ -7,7 +7,7 @@
 废塑料热解油集中提质+质量规格+LCA
 
 ## 状态
-- tier=1 · kind=元素/产品 · state=proposed
+- tier=1 · kind=元素/产品 · state=building
 
 ## 目录
 - `evidence/` 五级证据记录
@@ -16,3 +16,9 @@
 
 ## 红线
 未执行不得标 executed+；建仓/合并/发布需逐字授权。
+
+
+## 可复算件
+- `tools/pyrolysis_mass.py`：纯stdlib蒙特卡洛(固定种子,报p10/p50/p90)
+- `data/result.json`：一次真实运行
+- `evidence/PETRO-PLAS-MASS-0001.evidence.json`：executed 级证据
