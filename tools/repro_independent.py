@@ -22,7 +22,7 @@ def load():
 def main():
     d=load(); N=20000
     rngs=[
-    ("oil_yield",d["oil_yield"]["min"],d["oil_yield"]["max"])\n    ("upgrade_loss",d["upgrade_loss"]["min"],d["upgrade_loss"]["max"])\n    ]
+    ("oil_yield",d["oil_yield"]["min"],d["oil_yield"]["max"]),\n    ("upgrade_loss",d["upgrade_loss"]["min"],d["upgrade_loss"]["max"]),\n    ]
     xs=[_f(d,[lo+(hi-lo)*pt[i] for i,(lo,hi) in enumerate(rngs)]) for pt in _pts(N,len(rngs))]
     out={"method":"halton","p10":round(_pct(xs,.10),3),"p50":round(_pct(xs,.50),3),"p90":round(_pct(xs,.90),3),"N":N}
     print(json.dumps(out,ensure_ascii=False,indent=2));return out
